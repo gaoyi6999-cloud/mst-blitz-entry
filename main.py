@@ -1,9 +1,9 @@
 import sys
 
-def main():
-    data = list(map(int, sys.stdin.buffer.read().split()))
+
+def solve(data):
     if not data:
-        return
+        return None
     n, m = data[0], data[1]
     vals = data[2:]
     edges = []
@@ -34,9 +34,19 @@ def main():
             size[ru] += size[rv]
             total += w
             taken += 1
-            if taken == n - 1:  # spanning tree complete: stop early
+            if taken == n - 1:  # tree complete, stop early
                 break
-    print(total if taken == n - 1 or n <= 1 else -1)
+    if n <= 1:
+        return 0
+    return total if taken == n - 1 else -1
+
+
+def main():
+    data = list(map(int, sys.stdin.buffer.read().split()))
+    answer = solve(data)
+    if answer is not None:
+        print(answer)
+
 
 if __name__ == "__main__":
     main()
